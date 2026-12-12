@@ -15,6 +15,10 @@ jobs:
         with:
           gradle-version: 8.9
       - run: unzip -q Dnevnik*.zip
+      - name: Fix imports
+        run: |
+          cd Dnevnik/app/src/main/java/com/example/dnevnik
+          sed -i 's/^import androidx.compose.runtime.\*$/&\nimport androidx.compose.runtime.saveable.rememberSaveable/' MainActivity.kt Screens.kt
       - run: gradle assembleDebug --no-daemon
         working-directory: Dnevnik
       - uses: actions/upload-artifact@v4
